@@ -2,7 +2,7 @@ import { gh, publishRelease, releaseExists, uploadAssets } from "@masseater.dev/
 import { runMain } from "@masseater.dev/node-main";
 import { Config, DateTime, Effect, FileSystem, Option, Path, Schema } from "effect";
 
-import { installers } from "./installers.ts";
+import { installers } from "./lib/installers.ts";
 
 const TITLE = "余白";
 const FEED = "yohaku-updater";
