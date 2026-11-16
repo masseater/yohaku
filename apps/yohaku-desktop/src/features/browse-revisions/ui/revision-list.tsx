@@ -1,7 +1,7 @@
 import { Array, pipe } from "effect";
 import type { ReactNode } from "react";
 
-import { useRestore, useRevisions } from "#/features/manuscript-history/api/revisions.ts";
+import { useRestore, useRevisions } from "#/features/browse-revisions/api/revisions.ts";
 
 import { RevisionItem } from "./revision-item.tsx";
 

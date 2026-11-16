@@ -1,7 +1,7 @@
 import { Option, pipe } from "effect";
 import type { ReactNode } from "react";
 
-import { useInstall } from "#/features/update/api/update.ts";
+import { useInstall } from "#/features/install-update/api/update.ts";
 
 import { InstallButton } from "./install-button.tsx";
 import { InstallProgress } from "./install-progress.tsx";
