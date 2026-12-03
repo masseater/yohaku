@@ -1,6 +1,6 @@
 import type { EditorView } from "@codemirror/view";
 import { useAtomSet } from "@effect/atom-react";
-import type { Reaction } from "@masseater.dev/yohaku-protocol";
+import type { Reaction } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { Effect, HashSet, Option, pipe } from "effect";
 import { useEffect, useMemo, useRef } from "react";
 

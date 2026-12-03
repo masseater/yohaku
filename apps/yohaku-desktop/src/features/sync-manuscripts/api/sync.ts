@@ -1,4 +1,4 @@
-import type { SyncStatus } from "@masseater.dev/yohaku-protocol";
+import type { SyncStatus } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Effect, Option } from "effect";
 import { useCallback } from "react";

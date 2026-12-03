@@ -1,4 +1,4 @@
-import { Button } from "@masseater.dev/ui/button";
+import { Button } from "@r_masseater/masseater-utils/ui/button";
 import { Option, Predicate, String, pipe } from "effect";
 import { useCallback } from "react";
 import type { SubmitEvent, ReactNode } from "react";

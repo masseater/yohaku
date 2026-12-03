@@ -1,4 +1,4 @@
-import { repositoryRoot } from "@masseater.dev/component-release";
+import { outputOf } from "@r_masseater/masseater-utils/process";
 import { Effect, FileSystem, Path, Schema } from "effect";
 
 const OUTPUT = "release-assets";
@@ -9,7 +9,7 @@ const Manifest = Schema.fromJsonString(Schema.Struct({ version: Schema.String })
 export const installers = Effect.gen(function* installers() {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const root = yield* repositoryRoot;
+  const root = yield* outputOf({ command: "git", args: ["rev-parse", "--show-toplevel"] });
   const { version } = yield* fileSystem
     .readFileString("package.json")
     .pipe(Effect.flatMap(Schema.decodeEffect(Manifest)));

@@ -6,7 +6,7 @@ import type {
   Reaction,
   Source,
   SyncStatus,
-} from "@masseater.dev/yohaku-protocol";
+} from "@r_masseater/masseater-utils/yohaku-protocol";
 import { Array, Effect, Option, Record, Stream, String, pipe } from "effect";
 
 import type { ClaudeStatus, OnboardingStep, Release, Yohaku } from "#/shared/api/index.ts";

@@ -6,7 +6,7 @@ import type {
   Reaction,
   Source,
   SyncStatus,
-} from "@masseater.dev/yohaku-protocol";
+} from "@r_masseater/masseater-utils/yohaku-protocol";
 import type { Effect, Option, Stream } from "effect";
 
 export interface Failure {

@@ -1,4 +1,4 @@
-import type { Fact } from "@masseater.dev/yohaku-protocol";
+import type { Fact } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { Option } from "effect";
 
 export const EMOTION = "胸の奥がじんわりと温かくなった。";

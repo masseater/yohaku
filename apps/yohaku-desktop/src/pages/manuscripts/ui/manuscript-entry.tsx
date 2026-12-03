@@ -1,4 +1,4 @@
-import type { Manuscript } from "@masseater.dev/yohaku-protocol";
+import type { Manuscript } from "@r_masseater/masseater-utils/yohaku-protocol";
 import type { ReactNode } from "react";
 
 import { ManuscriptRow } from "#/entities/manuscript/index.ts";

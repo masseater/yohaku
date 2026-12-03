@@ -2,8 +2,8 @@ import { StateEffect, StateField } from "@codemirror/state";
 import type { EditorState, Range } from "@codemirror/state";
 import { Decoration, EditorView } from "@codemirror/view";
 import type { DecorationSet } from "@codemirror/view";
-import { Remark } from "@masseater.dev/yohaku-protocol";
-import type { Classified, ParagraphKind } from "@masseater.dev/yohaku-protocol";
+import { Remark } from "@r_masseater/masseater-utils/yohaku-protocol";
+import type { Classified, ParagraphKind } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { Array, Option, Record, Schema, pipe } from "effect";
 
 import { FIRST_LINE, lineOf, paragraphIdsField } from "./paragraph-ids.ts";

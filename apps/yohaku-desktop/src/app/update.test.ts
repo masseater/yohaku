@@ -35,7 +35,7 @@ describe("update", () => {
       yield* mount(yohaku);
       yield* Effect.promise(() => userEvent.click(notice.getByRole("button", { name: VERSION })));
       expect(calls.opened).toStrictEqual([
-        `https://github.com/masseater/masseater.dev/releases/tag/yohaku-v${VERSION}`,
+        `https://github.com/masseater/yohaku/releases/tag/yohaku-v${VERSION}`,
       ]);
     }),
   );

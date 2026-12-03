@@ -1,4 +1,9 @@
-import { tauriAppConfig, tauriAppTasks, tauriCargoTest } from "@masseater.dev/tauri-app/vite";
+import {
+  tauriAppConfig,
+  tauriAppTasks,
+  tauriCargoTest,
+  tauriReleaseTasks,
+} from "@r_masseater/masseater-utils/desktop-shell/vite";
 import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
 import { Option } from "effect";
 import { defineConfig, mergeConfig } from "vite-plus";
@@ -11,14 +16,24 @@ const crate = {
 };
 
 export default defineConfig({
+  msch: {
+    dependencies: {
+      "Browsers are auto-instrumented only by the official OpenTelemetry Browser SDK": {
+        use: ["instrumentation"],
+      },
+    },
+  },
   ...mergeConfig(app, {
     optimizeDeps: { include: ["effect/crypto"] },
   }),
   run: {
     tasks: {
-      ...tauriAppTasks(crate),
+      ...tauriAppTasks(),
+      ...tauriReleaseTasks(),
       "cargo-test": tauriCargoTest(crate),
-      verify: { command: [], dependsOn: ["cargo", "screen"] },
+      codegen: { command: "node bin/codegen.ts", cache: false },
+      "codegen:check": { command: "node bin/codegen.ts --check" },
+      verify: { command: [], dependsOn: ["screen", "codegen:check"] },
       "release:windows": {
         command:
           "tauri build --bundles nsis --config src-tauri/tauri.release.conf.json && node bin/collect.ts",
@@ -30,7 +45,6 @@ export default defineConfig({
         cache: false,
       },
       "release:publish": { command: "node bin/release.ts", cache: false },
-      "updater-key": { command: "updater-key", cache: false },
     },
   },
 });

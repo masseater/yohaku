@@ -1,4 +1,4 @@
-import type { Manuscript } from "@masseater.dev/yohaku-protocol";
+import type { Manuscript } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { Option, pipe } from "effect";
 import { useCallback } from "react";
 import type { ReactNode } from "react";

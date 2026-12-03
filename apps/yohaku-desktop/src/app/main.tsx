@@ -1,5 +1,5 @@
-import { startScreenTelemetry } from "@masseater.dev/desktop-telemetry";
-import { followColorScheme } from "@masseater.dev/ui/color-scheme";
+import { startScreenTelemetry } from "@r_masseater/masseater-utils/desktop-shell/telemetry";
+import { followColorScheme } from "@r_masseater/masseater-utils/ui/color-scheme";
 import { QueryClient } from "@tanstack/react-query";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

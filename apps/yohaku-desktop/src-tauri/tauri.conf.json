@@ -40,7 +40,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDE0OTUxMDRDMUU2MUI0OUQKUldTZHRHRWVUQkNWRklwQXpORzZIMXFXcjl4THpYM1VuUG1mYUVPbXo4SnQ5NFpwbW5EdmFuQWEK",
       "endpoints": [
-        "https://github.com/masseater/masseater.dev/releases/download/yohaku-updater/latest.json"
+        "https://github.com/masseater/yohaku/releases/download/yohaku-desktop-updater/latest.json"
       ],
       "windows": {
         "installMode": "passive"

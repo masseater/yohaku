@@ -13,7 +13,7 @@ tauri-build = { version = "=2.7.6", features = [] }
 
 [dependencies]
 axum = "=0.8.9"
-desktop-shell = { path = "../../../libs/desktop-shell" }
+desktop-shell = { path = "../../../node_modules/.pnpm-config/@r_masseater/masseater-utils/native/desktop-shell" }
 dunce = "=1.0.5"
 keyring = "=4.2.0"
 log = "=0.4.35"

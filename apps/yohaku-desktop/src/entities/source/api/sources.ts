@@ -1,4 +1,4 @@
-import type { Fact, Source } from "@masseater.dev/yohaku-protocol";
+import type { Fact, Source } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Effect, Option, pipe } from "effect";
 import { useCallback } from "react";

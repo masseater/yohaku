@@ -1,4 +1,4 @@
-import type { Title } from "@masseater.dev/yohaku-protocol";
+import type { Title } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { Option, String, pipe } from "effect";
 import { useCallback } from "react";
 import type { FocusEvent, ReactNode } from "react";

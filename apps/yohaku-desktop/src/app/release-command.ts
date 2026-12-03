@@ -1,5 +1,5 @@
-import { gh, succeeds } from "@masseater.dev/component-release";
 import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { mustSucceed, succeeds } from "@r_masseater/masseater-utils/process";
 import { Config, DateTime, Effect, FileSystem, Path, Schema } from "effect";
 
 import { installers } from "#/shared/lib/release-installers.ts";
@@ -36,24 +36,27 @@ const ensureFeed = Effect.gen(function* ensureFeed() {
   const repository = yield* Config.String("GITHUB_REPOSITORY");
   const sha = yield* Config.String("GITHUB_SHA");
   const exists = yield* succeeds({
-    file: "gh",
+    command: "gh",
     args: ["release", "view", FEED, "--repo", repository],
   });
   if (!exists) {
-    yield* gh([
-      "release",
-      "create",
-      FEED,
-      "--repo",
-      repository,
-      "--target",
-      sha,
-      "--latest=false",
-      "--title",
-      FEED_TITLE,
-      "--notes",
-      "",
-    ]);
+    yield* mustSucceed({
+      command: "gh",
+      args: [
+        "release",
+        "create",
+        FEED,
+        "--repo",
+        repository,
+        "--target",
+        sha,
+        "--latest=false",
+        "--title",
+        FEED_TITLE,
+        "--notes",
+        "",
+      ],
+    });
   }
 });
 
@@ -88,7 +91,10 @@ const publishFeed = Effect.fn("release.publishFeed")(function* publishFeed(tag: 
   const latestFile = path.join(output, LATEST);
   yield* fileSystem.writeFileString(latestFile, latest);
   yield* ensureFeed;
-  yield* gh(["release", "upload", FEED, latestFile, "--repo", repository, "--clobber"]);
+  yield* mustSucceed({
+    command: "gh",
+    args: ["release", "upload", FEED, latestFile, "--repo", repository, "--clobber"],
+  });
 });
 
 export const runRelease = (): void => {

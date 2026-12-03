@@ -1,4 +1,4 @@
-import { Button } from "@masseater.dev/ui/button";
+import { Button } from "@r_masseater/masseater-utils/ui/button";
 import { Effect } from "effect";
 import { useCallback } from "react";
 import type { ReactNode } from "react";
@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { useYohaku } from "#/shared/api/index.ts";
 import type { Release } from "#/shared/api/index.ts";
 
-const RELEASES = "https://github.com/masseater/masseater.dev/releases/tag/yohaku-v";
+const RELEASES = "https://github.com/masseater/yohaku/releases/tag/yohaku-v";
 
 export const ReleaseNotesLink = ({ release }: Readonly<{ release: Release }>): ReactNode => {
   const yohaku = useYohaku();

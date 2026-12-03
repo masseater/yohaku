@@ -1,4 +1,4 @@
-import type { SyncStatus } from "@masseater.dev/yohaku-protocol";
+import type { SyncStatus } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { Option, pipe } from "effect";
 import type { ReactNode } from "react";
 

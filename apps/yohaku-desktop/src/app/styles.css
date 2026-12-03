@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@masseater.dev/ui/theme.css";
+@import "@r_masseater/masseater-utils/ui/theme.css";
 @import "driver.js/dist/hints.css";
 
 @custom-variant dark (&:is(.dark *));

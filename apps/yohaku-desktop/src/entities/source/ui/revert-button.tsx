@@ -1,5 +1,5 @@
-import { Button } from "@masseater.dev/ui/button";
-import type { Source } from "@masseater.dev/yohaku-protocol";
+import { Button } from "@r_masseater/masseater-utils/ui/button";
+import type { Source } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { useCallback } from "react";
 import type { ReactNode } from "react";
 

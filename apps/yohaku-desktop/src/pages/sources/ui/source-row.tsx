@@ -1,4 +1,4 @@
-import type { Source } from "@masseater.dev/yohaku-protocol";
+import type { Source } from "@r_masseater/masseater-utils/yohaku-protocol";
 import type { ReactNode } from "react";
 
 import { RevertButton } from "#/entities/source/index.ts";

@@ -1,5 +1,5 @@
 import { useAtom, useAtomSet } from "@effect/atom-react";
-import type { Paragraph, Title } from "@masseater.dev/yohaku-protocol";
+import type { Paragraph, Title } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { Effect, HashSet, Option, pipe } from "effect";
 import { Atom } from "effect/reactivity";

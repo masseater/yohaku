@@ -1,6 +1,6 @@
 import { Facet, MapMode, StateField } from "@codemirror/state";
 import type { ChangeDesc, EditorState, Text, Transaction } from "@codemirror/state";
-import type { Paragraph } from "@masseater.dev/yohaku-protocol";
+import type { Paragraph } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { Array, HashMap, Option, pipe } from "effect";
 import { SecureRandom } from "effect/crypto";
 

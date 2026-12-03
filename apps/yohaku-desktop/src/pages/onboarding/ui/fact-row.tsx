@@ -1,4 +1,4 @@
-import type { Fact } from "@masseater.dev/yohaku-protocol";
+import type { Fact } from "@r_masseater/masseater-utils/yohaku-protocol";
 import type { ReactNode } from "react";
 
 const KINDS: Readonly<Record<(typeof Fact.Type)["kind"], string>> = {
