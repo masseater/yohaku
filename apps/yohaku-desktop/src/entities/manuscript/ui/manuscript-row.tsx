@@ -1,7 +1,7 @@
-import type { Manuscript } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { Option, pipe } from "effect";
 import { useCallback } from "react";
 import type { ReactNode } from "react";
+import type { Manuscript } from "yohaku-protocol";
 
 import { opened, useScreen } from "#/shared/model/index.ts";
 

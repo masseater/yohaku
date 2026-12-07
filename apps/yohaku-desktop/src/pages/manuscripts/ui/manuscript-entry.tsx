@@ -1,5 +1,5 @@
-import type { Manuscript } from "@r_masseater/masseater-utils/yohaku-protocol";
 import type { ReactNode } from "react";
+import type { Manuscript } from "yohaku-protocol";
 
 import { ManuscriptRow } from "#/entities/manuscript/index.ts";
 import { HistoryButton, RevisionList, useHistoryShown } from "#/features/browse-revisions/index.ts";

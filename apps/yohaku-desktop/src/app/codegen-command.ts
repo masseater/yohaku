@@ -1,5 +1,7 @@
 import { syncRust } from "@r_masseater/masseater-utils/effect2rs";
 import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { Effect } from "effect";
+import { Command, Flag } from "effect/cli";
 import {
   Annotations,
   CHANGES_PATH,
@@ -28,9 +30,7 @@ import {
   SyncDocument,
   SyncStatus,
   Title,
-} from "@r_masseater/masseater-utils/yohaku-protocol/sync";
-import { Effect } from "effect";
-import { Command, Flag } from "effect/cli";
+} from "yohaku-protocol/sync";
 
 const OUTPUT = new URL("../../src-tauri/src/shared/protocol.rs", import.meta.url).pathname;
 

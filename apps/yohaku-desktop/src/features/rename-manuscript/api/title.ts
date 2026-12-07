@@ -1,8 +1,8 @@
 import { useAtom, useAtomValue } from "@effect/atom-react";
-import type { Title } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { useMutation } from "@tanstack/react-query";
 import { Effect, Option } from "effect";
 import { useCallback } from "react";
+import type { Title } from "yohaku-protocol";
 
 import { manuscriptIdAtom, titleAtom } from "#/entities/manuscript/index.ts";
 import { useYohaku } from "#/shared/api/index.ts";

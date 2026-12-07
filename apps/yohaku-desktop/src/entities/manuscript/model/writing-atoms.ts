@@ -1,7 +1,7 @@
 import type { EditorView } from "@codemirror/view";
-import type { Paragraph, Title } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { Duration, HashSet, Option } from "effect";
 import { Atom } from "effect/reactivity";
+import type { Paragraph, Title } from "yohaku-protocol";
 
 import type { Placed } from "./remark-layout.ts";
 

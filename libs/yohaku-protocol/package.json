@@ -1,0 +1,17 @@
+{
+  "name": "yohaku-protocol",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The documents and sync messages that Yohaku and its sync server exchange.",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "exports": {
+    ".": "./src/app/protocol.ts",
+    "./sync": "./src/app/sync.ts"
+  },
+  "dependencies": {
+    "effect": "catalog:stack"
+  }
+}

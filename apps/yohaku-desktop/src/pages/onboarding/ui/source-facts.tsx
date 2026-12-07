@@ -1,6 +1,6 @@
-import type { Source } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { Array, pipe } from "effect";
 import type { ReactNode } from "react";
+import type { Source } from "yohaku-protocol";
 
 import { RevertButton, useSourceFacts } from "#/entities/source/index.ts";
 

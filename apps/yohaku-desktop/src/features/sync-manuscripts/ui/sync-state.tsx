@@ -1,7 +1,7 @@
-import type { SyncStatus } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { Option, pipe } from "effect";
 import { CloudAlert, CloudCheck } from "lucide-react";
 import type { ReactNode } from "react";
+import type { SyncStatus } from "yohaku-protocol";
 
 const SYNCED = "同期済み";
 const SYNCING = "同期中";

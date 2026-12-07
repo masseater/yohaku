@@ -1,8 +1,8 @@
 import { RegistryContext, useAtom, useAtomSet, useAtomValue } from "@effect/atom-react";
-import type { Annotations, Paragraph } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { queryOptions, useMutation, useQuery } from "@tanstack/react-query";
 import { Array, Effect, Option, Record, String, pipe } from "effect";
 import { use, useCallback, useEffect } from "react";
+import type { Annotations, Paragraph } from "yohaku-protocol";
 
 import {
   received,

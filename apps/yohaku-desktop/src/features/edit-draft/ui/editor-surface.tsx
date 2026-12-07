@@ -1,10 +1,10 @@
 import { EditorState } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 import { useAtomSet, useAtomValue } from "@effect/atom-react";
-import type { Paragraph } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { Array, Option, pipe } from "effect";
 import { useCallback, useRef } from "react";
 import type { ReactNode } from "react";
+import type { Paragraph } from "yohaku-protocol";
 
 import {
   paragraphsOf,

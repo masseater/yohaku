@@ -464,6 +464,9 @@ importers:
       tailwindcss:
         specifier: catalog:stack
         version: 4.3.5
+      yohaku-protocol:
+        specifier: workspace:*
+        version: link:../../libs/yohaku-protocol
     devDependencies:
       '@effect/platform-node':
         specifier: 'catalog:'
@@ -513,6 +516,12 @@ importers:
       vite-plus:
         specifier: catalog:stack
         version: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(typescript@7.1.0-beta)(yaml@2.9.1)
+
+  libs/yohaku-protocol:
+    dependencies:
+      effect:
+        specifier: catalog:stack
+        version: 4.2.0
 
 packages:
 

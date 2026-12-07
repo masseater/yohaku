@@ -1,6 +1,6 @@
-import type { Manuscript } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { Effect, Option, pipe } from "effect";
+import type { Manuscript } from "yohaku-protocol";
 
 import { useYohaku } from "#/shared/api/index.ts";
 
