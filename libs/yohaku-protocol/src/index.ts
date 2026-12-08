@@ -1,0 +1,18 @@
+export {
+  Annotations,
+  Classified,
+  Fact,
+  FactKind,
+  Manuscript,
+  ManuscriptId,
+  Paragraph,
+  ParagraphId,
+  ParagraphKind,
+  Reaction,
+  Remark,
+  Source,
+  SourceId,
+  SourceOrigin,
+  SyncStatus,
+  Title,
+} from "#/document/index.ts";

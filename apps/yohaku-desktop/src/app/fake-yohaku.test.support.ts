@@ -1,3 +1,4 @@
+import { Array, Effect, Option, Record, Stream, String, pipe } from "effect";
 import type {
   Annotations,
   Manuscript,
@@ -6,8 +7,7 @@ import type {
   Reaction,
   Source,
   SyncStatus,
-} from "@r_masseater/masseater-utils/yohaku-protocol";
-import { Array, Effect, Option, Record, Stream, String, pipe } from "effect";
+} from "yohaku-protocol";
 
 import type { ClaudeStatus, OnboardingStep, Release, Yohaku } from "#/shared/api/index.ts";
 

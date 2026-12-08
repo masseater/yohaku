@@ -32,7 +32,8 @@
     "react-dom": "catalog:",
     "scheduler": "catalog:",
     "tailwind-merge": "catalog:",
-    "tailwindcss": "catalog:stack"
+    "tailwindcss": "catalog:stack",
+    "yohaku-protocol": "workspace:*"
   },
   "devDependencies": {
     "@effect/platform-node": "catalog:",

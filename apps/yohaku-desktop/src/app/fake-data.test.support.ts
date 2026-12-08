@@ -1,5 +1,5 @@
-import type { Fact } from "@r_masseater/masseater-utils/yohaku-protocol";
 import { Option } from "effect";
+import type { Fact } from "yohaku-protocol";
 
 export const EMOTION = "胸の奥がじんわりと温かくなった。";
 export const DRAFT = ["彩葉の声に、", "かぐやの顔のまま振り向いてしまった。"] as const;

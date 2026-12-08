@@ -1,3 +1,4 @@
+import type { Effect, Option, Stream } from "effect";
 import type {
   Annotations,
   Fact,
@@ -6,8 +7,7 @@ import type {
   Reaction,
   Source,
   SyncStatus,
-} from "@r_masseater/masseater-utils/yohaku-protocol";
-import type { Effect, Option, Stream } from "effect";
+} from "yohaku-protocol";
 
 export interface Failure {
   readonly message: string;
