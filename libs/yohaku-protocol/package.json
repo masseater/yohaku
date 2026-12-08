@@ -8,8 +8,8 @@
     "#/*": "./src/*"
   },
   "exports": {
-    ".": "./src/app/protocol.ts",
-    "./sync": "./src/app/sync.ts"
+    ".": "./src/index.ts",
+    "./sync": "./src/sync.ts"
   },
   "dependencies": {
     "effect": "catalog:stack"

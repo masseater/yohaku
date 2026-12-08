@@ -4,8 +4,8 @@ import { Effect, Option } from "effect";
 import { useCallback } from "react";
 import type { Title } from "yohaku-protocol";
 
-import { manuscriptIdAtom, titleAtom } from "#/entities/manuscript/index.ts";
 import { useYohaku } from "#/shared/api/index.ts";
+import { manuscriptIdAtom, titleAtom } from "#/shared/manuscript/index.ts";
 
 export interface TitleField {
   readonly title: typeof Title.Type | null;

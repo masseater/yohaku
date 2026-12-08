@@ -7,6 +7,7 @@ import {
 import { Array, HashSet, Option, Stream, String, pipe } from "effect";
 import { useEffect } from "react";
 
+import { useYohaku } from "#/shared/api/index.ts";
 import {
   memoAtCursor,
   draftSet,
@@ -15,8 +16,7 @@ import {
   keptAtom,
   manuscriptIdAtom,
   stalledAtom,
-} from "#/entities/manuscript/index.ts";
-import { useYohaku } from "#/shared/api/index.ts";
+} from "#/shared/manuscript/index.ts";
 
 const appendChunk = (draft: string, chunk: string): string => `${draft}${chunk}`;
 const FIRST_ATTEMPT = 0;

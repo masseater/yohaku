@@ -4,15 +4,15 @@ import { Effect, HashSet, Option, pipe } from "effect";
 import { useEffect, useMemo, useRef } from "react";
 import type { Reaction } from "yohaku-protocol";
 
+import { useYohaku } from "#/shared/api/index.ts";
 import {
   draftClosed,
   draftOf,
   lineOf,
   draftRequestAtom,
   keptAtom,
-} from "#/entities/manuscript/index.ts";
-import type { DraftActions, DraftRequest } from "#/entities/manuscript/index.ts";
-import { useYohaku } from "#/shared/api/index.ts";
+} from "#/shared/manuscript/index.ts";
+import type { DraftActions, DraftRequest } from "#/shared/manuscript/index.ts";
 
 const FIRST_ATTEMPT = 0;
 const NEXT = 1;

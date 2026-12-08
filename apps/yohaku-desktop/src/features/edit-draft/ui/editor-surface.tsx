@@ -6,6 +6,9 @@ import { useCallback, useRef } from "react";
 import type { ReactNode } from "react";
 import type { Paragraph } from "yohaku-protocol";
 
+import { useStableDraftActions } from "#/features/edit-draft/api/draft-actions.ts";
+import { extensionsFor } from "#/features/edit-draft/model/editor.ts";
+import type { Wiring } from "#/features/edit-draft/model/editor.ts";
 import {
   paragraphsOf,
   textOf,
@@ -13,10 +16,7 @@ import {
   openedParagraphsAtom,
   paragraphsAtom,
   placedAtom,
-} from "#/entities/manuscript/index.ts";
-import { useStableDraftActions } from "#/features/edit-draft/api/draft-actions.ts";
-import { extensionsFor } from "#/features/edit-draft/model/editor.ts";
-import type { Wiring } from "#/features/edit-draft/model/editor.ts";
+} from "#/shared/manuscript/index.ts";
 
 type Paragraphs = readonly (typeof Paragraph.Type)[];
 

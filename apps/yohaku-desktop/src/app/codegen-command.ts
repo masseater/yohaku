@@ -32,7 +32,7 @@ import {
   Title,
 } from "yohaku-protocol/sync";
 
-const OUTPUT = new URL("../../src-tauri/src/shared/protocol.rs", import.meta.url).pathname;
+const OUTPUT = new URL("../../src-tauri/src/protocol.rs", import.meta.url).pathname;
 
 const outputs = [
   {

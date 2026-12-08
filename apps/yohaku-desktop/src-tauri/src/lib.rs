@@ -1,6 +1,23 @@
-mod app;
-mod entities;
-mod features;
-pub mod shared;
+mod assist_writing;
+mod builder;
+pub(crate) mod claude;
+mod commands;
+pub(crate) mod db;
+mod dismissals;
+mod export_manuscript;
+pub(crate) mod failure;
+mod kinds;
+mod manuscripts;
+mod mcp_server;
+pub(crate) mod model;
+mod onboarding;
+pub mod protocol;
+mod reactions;
+mod sources;
+mod state;
+mod sync_vault;
+pub(crate) mod text;
+mod update_app;
+mod window;
 
-pub use app::run;
+pub use builder::run;
