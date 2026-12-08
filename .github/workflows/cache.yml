@@ -42,6 +42,9 @@ jobs:
           task: verify
           full-history: "true"
           share: "false"
+          save-caches: "true"
+          shard: "0"
+          shards: "1"
       - if: always()
         uses: masseater/ecosystems/.github/shared-actions/telemetry-files@aa2ce3cb6cd98b40a55964761d5648caa7380d13
         with:
