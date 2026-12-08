@@ -4,11 +4,11 @@ Follow `mstyle`, a skill in [masseater/skills](github:masseater/skills) that say
 
 Each workspace has its own AGENTS.md describing it and the rules that apply only there. Read it before changing that workspace.
 
-This repository holds Yohaku, a desktop app for writing and reviewing novels with Claude Code on the user's PC. It uses the shared parts of masseater's desktop apps from [masseater/ecosystems](github:masseater/ecosystems): `@r_masseater/masseater-utils` (including its `desktop-shell` entries) from npm, including the `desktop-shell` crate, which `src-tauri` reads through a path dependency into `node_modules`.
+This repository holds Yohaku, a desktop app for writing and reviewing novels with Claude Code on the user's PC. It uses the shared parts of masseater's desktop apps from [masseater/ecosystems](github:masseater/ecosystems): `@r_masseater/masseater-utils` (including its `desktop-shell` entries) from npm, including the `desktop-shell` crate, which `src-tauri` reads through a path dependency into `node_modules`. It also holds the Worker at yohaku.masseater.dev that syncs manuscripts between the owner's devices, which the `verify` workflow deploys with Alchemy on each push to main.
 
 ## Tech stack
 
-The base stack is TypeScript 7, Effect, Tauri and Vite+.
+The base stack is TypeScript 7, Effect, Tauri, Vite+, Alchemy and Cloudflare.
 
 ## Commands
 
