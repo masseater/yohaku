@@ -1,3 +1,3 @@
-import { runRelease } from "#/app/release-command.ts";
+import { runRelease } from "#/release-command.ts";
 
 runRelease();

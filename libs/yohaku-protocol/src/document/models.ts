@@ -1,23 +1,38 @@
 import { Schema } from "effect";
 
+/** @hime5 yohaku-protocol.models.manuscript-id */
 export const ManuscriptId = Schema.String;
 
+/** @hime5 yohaku-protocol.models.paragraph-id */
 export const ParagraphId = Schema.String;
 
+/** @hime5 yohaku-protocol.models.source-id */
 export const SourceId = Schema.String;
 
+/** @hime5 yohaku-protocol.models.count */
 export const Count = Schema.Finite.check(Schema.isUint32());
 
-export const ParagraphKind = Schema.Literals(["prose", "memo", "idea"]).annotate({
+/** @hime5 yohaku-protocol.models.paragraph-kind */
+export const ParagraphKind = Schema.Enum({
+  prose: "prose",
+  memo: "memo",
+  idea: "idea",
+} as const).annotate({
   identifier: "ParagraphKind",
 });
 
-const TitleAuthor = Schema.Literals(["writer", "ai"]).annotate({ identifier: "TitleAuthor" });
+/** @hime5 yohaku-protocol.models.title-author */
+export const TitleAuthor = Schema.Enum({
+  writer: "writer",
+  ai: "ai",
+} as const).annotate({ identifier: "TitleAuthor" });
 
+/** @hime5 yohaku-protocol.models.title */
 export const Title = Schema.Struct({ text: Schema.String, by: TitleAuthor }).annotate({
   identifier: "Title",
 });
 
+/** @hime5 yohaku-protocol.models.manuscript */
 export const Manuscript = Schema.Struct({
   id: ManuscriptId,
   title: Schema.NullOr(Title),
@@ -25,16 +40,19 @@ export const Manuscript = Schema.Struct({
   updatedAt: Schema.Int,
 }).annotate({ identifier: "Manuscript" });
 
+/** @hime5 yohaku-protocol.models.paragraph */
 export const Paragraph = Schema.Struct({ id: ParagraphId, text: Schema.String }).annotate({
   identifier: "Paragraph",
 });
 
+/** @hime5 yohaku-protocol.models.classified */
 export const Classified = Schema.Struct({ paragraphId: ParagraphId, kind: ParagraphKind }).annotate(
   {
     identifier: "Classified",
   },
 );
 
+/** @hime5 yohaku-protocol.models.remark */
 export const Remark = Schema.Struct({
   paragraphId: ParagraphId,
   from: Count,
@@ -43,21 +61,24 @@ export const Remark = Schema.Struct({
   message: Schema.String,
 }).annotate({ identifier: "Remark" });
 
+/** @hime5 yohaku-protocol.models.annotations */
 export const Annotations = Schema.Struct({
   title: Schema.NullOr(Title),
   kinds: Schema.Array(Classified),
   remarks: Schema.Array(Remark),
 }).annotate({ identifier: "Annotations" });
 
-export const FactKind = Schema.Literals([
-  "character",
-  "voice",
-  "event",
-  "knowledge",
-  "setting",
-  "idea",
-]).annotate({ identifier: "FactKind" });
+/** @hime5 yohaku-protocol.models.fact-kind */
+export const FactKind = Schema.Enum({
+  character: "character",
+  voice: "voice",
+  event: "event",
+  knowledge: "knowledge",
+  setting: "setting",
+  idea: "idea",
+} as const).annotate({ identifier: "FactKind" });
 
+/** @hime5 yohaku-protocol.models.fact */
 export const Fact = Schema.Struct({
   kind: FactKind,
   subject: Schema.String,
@@ -65,19 +86,26 @@ export const Fact = Schema.Struct({
   when: Schema.NullOr(Schema.String),
 }).annotate({ identifier: "Fact" });
 
-export const SourceOrigin = Schema.Literals(["manuscript", "mcp", "agent"]).annotate({
+/** @hime5 yohaku-protocol.models.source-origin */
+export const SourceOrigin = Schema.Enum({
+  manuscript: "manuscript",
+  mcp: "mcp",
+  agent: "agent",
+} as const).annotate({
   identifier: "SourceOrigin",
 });
 
-export const Reaction = Schema.Literals([
-  "draft-accepted",
-  "draft-rewritten",
-  "draft-kept",
-  "remark-dismissed",
-  "remark-rewritten",
-  "question-deferred",
-]).annotate({ identifier: "Reaction" });
+/** @hime5 yohaku-protocol.models.reaction */
+export const Reaction = Schema.Enum({
+  draftAccepted: "draft-accepted",
+  draftRewritten: "draft-rewritten",
+  draftKept: "draft-kept",
+  remarkDismissed: "remark-dismissed",
+  remarkRewritten: "remark-rewritten",
+  questionDeferred: "question-deferred",
+} as const).annotate({ identifier: "Reaction" });
 
+/** @hime5 yohaku-protocol.models.source */
 export const Source = Schema.Struct({
   id: SourceId,
   label: Schema.String,

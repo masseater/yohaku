@@ -8,8 +8,10 @@ import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
 import { Option } from "effect";
 import { defineConfig, mergeConfig } from "vite-plus";
 
+/** @hime5 yohaku-desktop.vite-config.app */
 const app = tauriAppConfig({ devPort: 1440, viewport: Option.some({ width: 1280, height: 800 }) });
 
+/** @hime5 yohaku-desktop.vite-config.crate */
 const crate = {
   crate: "yohaku-desktop",
   input: await cargoInputs({ directory: import.meta.dirname }),

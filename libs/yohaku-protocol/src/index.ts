@@ -15,4 +15,5 @@ export {
   SourceOrigin,
   SyncStatus,
   Title,
+  TitleAuthor,
 } from "#/document/index.ts";

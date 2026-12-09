@@ -1,0 +1,12 @@
+import { Check } from "lucide-react";
+import type { ReactNode } from "react";
+
+/** @hime5 yohaku-desktop.claude-ready.label */
+const LABEL = "ログイン済み";
+
+export const ClaudeReady = (): ReactNode => (
+  <span className="flex items-center gap-1.5">
+    <Check aria-hidden="true" className="size-4" />
+    {LABEL}
+  </span>
+);

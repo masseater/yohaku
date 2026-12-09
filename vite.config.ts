@@ -23,6 +23,14 @@ export default defineConfig({
       ],
       rules: { "coverage-gaps": "off" },
     },
+    comments: {
+      allow: [
+        {
+          files: ["apps/*/migrations/**/*.sql"],
+          text: "> statement-breakpoint",
+        },
+      ],
+    },
     run: { remoteCache: "https://task-cache.masseater.dev/projects/yohaku" },
   })),
   skills: {

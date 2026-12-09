@@ -14,6 +14,7 @@ export {
   SourceId,
   SourceOrigin,
   Title,
+  TitleAuthor,
 } from "#/document/models.ts";
 export {
   CHANGES_PATH,

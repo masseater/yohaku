@@ -5,17 +5,19 @@ import { Stack } from "alchemy";
 import { Effect } from "effect";
 import { SYNC_HOST } from "yohaku-protocol/sync";
 
-import { APP_NAME, PREFIX, requireAppPrefix } from "./src/shared/config/index.ts";
-import { JAPAN_PLACEMENT, japanDatabase, ownerAccess } from "./src/shared/stack/index.ts";
+import { APP_NAME, PREFIX, requireAppPrefix } from "./src/config/index.ts";
+import { JAPAN_PLACEMENT, japanDatabase, ownerAccess } from "./src/stack/index.ts";
 
+/** @hime5 yohaku-sync.alchemy-run.trace-destination */
 const TRACE_DESTINATION = "masseater-dev-traces";
 
+/** @hime5 yohaku-sync.alchemy-run.worker */
 const worker = Effect.gen(function* worker() {
   const DB = yield* japanDatabase("Documents", "./migrations");
   return yield* Workers.Worker("Sync", {
     limits: { cpuMs: 200 },
     name: `${PREFIX}worker`,
-    main: "./src/app/sync.ts",
+    main: "./src/sync.ts",
     logpush: true,
     placement: JAPAN_PLACEMENT,
     domain: SYNC_HOST,

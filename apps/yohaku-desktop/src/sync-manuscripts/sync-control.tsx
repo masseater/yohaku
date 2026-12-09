@@ -1,0 +1,18 @@
+import { Option, pipe } from "effect";
+import type { ReactNode } from "react";
+import type { SyncStatus } from "yohaku-protocol";
+
+import { useSyncStatus } from "#/sync-manuscripts/sync.ts";
+
+import { ConnectSyncButton } from "./connect-sync-button.tsx";
+import { SyncState } from "./sync-state.tsx";
+
+const shown = (status: typeof SyncStatus.Type): ReactNode => {
+  if (status.connected) {
+    return <SyncState status={status} />;
+  }
+  return <ConnectSyncButton />;
+};
+
+export const SyncControl = (): ReactNode =>
+  pipe(useSyncStatus(), Option.map(shown), Option.getOrNull);
