@@ -29,9 +29,9 @@ catalog:
   "@codemirror/commands": 6.11.2
   "@codemirror/state": 6.7.6
   "@codemirror/view": 6.44.2
-  "@r_masseater/masseater-utils": 0.13.0
-  "@r_masseater/msch": 0.160.2
-  "@r_masseater/workers-otel": 0.2.0
+  "@r_masseater/masseater-utils": 0.20.1
+  "@r_masseater/msch": 0.166.0
+  "@r_masseater/workers-otel": 0.7.0
   "@cloudflare/workers-types": 5.20261201.1
   miniflare: 4.20260730.0
   "@effect/vitest": 4.2.0
@@ -169,4 +169,4 @@ minimumReleaseAgeExclude:
 cargo:
   enabled: true
 configDependencies:
-  "@r_masseater/masseater-utils": 0.13.0
+  "@r_masseater/masseater-utils": 0.20.1

@@ -1,3 +1,3 @@
-import { runCollect } from "#/app/collect-command.ts";
+import { runCollect } from "#/collect-command.ts";
 
 runCollect();

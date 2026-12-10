@@ -1,3 +1,3 @@
-import { runCodegen } from "#/app/codegen-command.ts";
+import { runCodegen } from "#/codegen-command.ts";
 
 runCodegen();

@@ -2,6 +2,7 @@ import { LOCKED } from "@r_masseater/msch/locked-inputs";
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
+/** @hime5 yohaku-sync.vite-config.curl */
 const CURL =
   "curl --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors --retry-max-time 180 --connect-timeout 10 --max-time 30";
 
