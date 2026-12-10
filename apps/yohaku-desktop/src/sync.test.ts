@@ -21,7 +21,7 @@ describe("sync", () => {
       yield* Effect.promise(() =>
         userEvent.click(page.getByRole("button", { name: "同期を始める" })),
       );
-      yield* Effect.promise(() => expect.element(page.getByText(/^同期済み/u)).toBeVisible());
+      yield* Effect.promise(() => expect.element(page.getByText("同期済み")).toBeVisible());
       yield* settled;
       yield* Effect.promise(() => expect(main).toMatchScreenshot("synced"));
     }),
