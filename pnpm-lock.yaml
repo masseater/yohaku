@@ -245,9 +245,6 @@ catalogs:
     '@tailwindcss/vite':
       specifier: 4.3.5
       version: 4.3.5
-    '@tanstack/intent':
-      specifier: 0.5.6
-      version: 0.5.6
     '@tauri-apps/api':
       specifier: 2.13.0
       version: 2.13.0
@@ -367,7 +364,7 @@ overrides:
 packageExtensionsChecksum: sha256-oL+GDQBjbPt3oAOdfnknsPG522rUB+lbk/1r184cStg=
 
 patchedDependencies:
-  '@tanstack/intent@0.5.6': 6a437296d250871cc7a7bf8a24c623bc98963f6b76ce91ae6ef37bd765613196
+  '@tanstack/intent@0.5.7': 1d39430663b6791cab414cb20d1d3b9e7ef8645ca7638389732a79a21d039d4c
   alchemy@2.0.0-beta.88: a7c97c1f844ca9d976d6f7f1eeeffd8b6578c8d0cd4aa46d6edb933842e92e97
 
 importers:
@@ -383,9 +380,6 @@ importers:
       '@r_masseater/msch':
         specifier: 'catalog:'
         version: 0.185.0(3eae1e5164d80db757ff45214efb7ac1)
-      '@tanstack/intent':
-        specifier: 'catalog:'
-        version: 0.5.6(patch_hash=6a437296d250871cc7a7bf8a24c623bc98963f6b76ce91ae6ef37bd765613196)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -3620,11 +3614,6 @@ packages:
     resolution: {integrity: sha512-BCNiY0a1ZjdOHVqw7kyb7U72BwfMF3dfUuN+tQsLWky/J5JOI/r7abibglXfygrZhVO/3u3V+E25kkKTeMkXaQ==}
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
-
-  '@tanstack/intent@0.5.6':
-    resolution: {integrity: sha512-9Ta/GMGPcqBIqlbrqeYyqBVKEP7XyAXy6nn90bPiE2oHB6KPgjEweUbHNXLQ6Pim01VtMMNf0dmUFMGKKHXmlw==}
-    engines: {node: '>=20.12.0'}
-    hasBin: true
 
   '@tanstack/intent@0.5.7':
     resolution: {integrity: sha512-d20Ra+ejIe7VH4hYmxtPKpsODHVi96102spYwf87zVA5VxfVj9tFMik4EN6e5IJQNaQyLHRo+LBNxQa4BYt2Mw==}
@@ -7538,7 +7527,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3(supports-color@10.2.2)
-      minimatch: 11.0.12
+      minimatch: 11.0.17
     transitivePeerDependencies:
       - supports-color
 
@@ -8647,7 +8636,7 @@ snapshots:
       '@r_masseater/wism': 0.20.2(@effect/platform-node-shared@4.2.0(effect@4.2.0))(@effect/sql-sqlite-node@4.2.1(effect@4.2.0))(@npmcli/package-json@8.0.1)(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(@r_masseater/quinvaro@0.1.1(effect@4.2.0)(minimatch@11.0.17))(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.0)(vite-plus@1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@r_masseater/y8': 0.24.2(@effect/platform-node-shared@4.2.0(effect@4.2.0))(@effect/sql-sqlite-node@4.2.1(effect@4.2.0))(@npmcli/package-json@8.0.1)(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(@r_masseater/quinvaro@0.1.1(effect@4.2.0)(minimatch@11.0.17))(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(@vscode/tree-sitter-wasm@0.3.1)(effect@4.2.0)(supports-color@10.2.2)(vite-plus@1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@shadcn/lint': 0.2.5(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))
-      '@tanstack/intent': 0.5.7
+      '@tanstack/intent': 0.5.7(patch_hash=1d39430663b6791cab414cb20d1d3b9e7ef8645ca7638389732a79a21d039d4c)
       '@textlint-ja/textlint-rule-preset-ai-writing': 1.7.2
       '@vscode/tree-sitter-wasm': 0.3.1
       comment-parser: 1.4.11
@@ -9825,9 +9814,7 @@ snapshots:
       tailwindcss: 4.3.5
       vite: '@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1)'
 
-  '@tanstack/intent@0.5.6(patch_hash=6a437296d250871cc7a7bf8a24c623bc98963f6b76ce91ae6ef37bd765613196)': {}
-
-  '@tanstack/intent@0.5.7': {}
+  '@tanstack/intent@0.5.7(patch_hash=1d39430663b6791cab414cb20d1d3b9e7ef8645ca7638389732a79a21d039d4c)': {}
 
   '@tanstack/query-core@5.108.4': {}
 
@@ -11016,7 +11003,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.12
+      minimatch: 11.0.17
       natural-compare: 1.4.0
       optionator: 0.9.4
     optionalDependencies:
