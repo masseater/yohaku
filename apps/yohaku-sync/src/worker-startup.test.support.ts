@@ -80,7 +80,7 @@ const failed = (main: URL, cause: unknown): WorkerStartFailed =>
   });
 
 const bundled = Effect.fn("workerStarts.bundle")(function* bundle(main: URL) {
-  const props = { main: fileURLToPath(main.href), isExternal: true };
+  const props = { main: fileURLToPath(main.href), isExternal: false };
   const deployed = getCompatibility(props);
   const bundler = yield* WorkerBundle;
   const output = yield* bundler.build(
