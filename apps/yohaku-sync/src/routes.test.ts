@@ -1,13 +1,87 @@
+import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "@effect/vitest";
-import { Array, Effect, Option, Schema, pipe } from "effect";
-import { beforeEach } from "vite-plus/test";
+import { tailRuntimeEnv } from "@r_masseater/workers-otel/vitest-otlp/workers";
+import {
+  Array,
+  Effect,
+  FileSystem,
+  ManagedRuntime,
+  Option,
+  Path,
+  Schema,
+  String as Str,
+  pipe,
+} from "effect";
+import { Miniflare } from "miniflare";
+import { afterAll, beforeEach } from "vite-plus/test";
 import { Changes, Pushed, SYNC_ORIGIN } from "yohaku-protocol/sync";
 import type { SyncDocument } from "yohaku-protocol/sync";
 
 import { DocumentsDb, documentsDbOf } from "#/document/index.ts";
 
-import { database, resetDatabase } from "./d1.test.support.ts";
 import { routed } from "./routes.ts";
+
+type Database = Awaited<ReturnType<Miniflare["getD1Database"]>>;
+
+/** @hime5 yohaku-sync.routes-test.binding */
+const BINDING = "DB";
+/** @hime5 yohaku-sync.routes-test.breakpoint */
+const BREAKPOINT = "--> statement-breakpoint";
+/** @hime5 yohaku-sync.routes-test.empty-worker */
+const EMPTY_WORKER = "export default { fetch: () => new Response(null) };";
+/** @hime5 yohaku-sync.routes-test.migrations */
+const MIGRATIONS = new URL("../migrations/", import.meta.url);
+
+const statementsIn = (sql: string): readonly string[] =>
+  pipe(sql, Str.split(BREAKPOINT), Array.map(Str.trim), Array.filter(Str.isNonEmpty));
+
+/** @hime5 yohaku-sync.routes-test.migration-statements */
+const migrationStatements = Effect.gen(function* migrationStatements() {
+  const fileSystem = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const folder = yield* path.fromFileUrl(MIGRATIONS);
+  const names = yield* fileSystem.readDirectory(folder);
+  const files = yield* Effect.forEach(
+    Array.sort(names, Str.Order),
+    (name) => fileSystem.readFileString(path.join(folder, name, "migration.sql")),
+    { concurrency: 1 },
+  );
+  return pipe(files, Array.flatMap(statementsIn));
+}).pipe(Effect.orDie);
+
+/** @hime5 yohaku-sync.routes-test.services */
+const services = ManagedRuntime.make(nodeServices);
+
+const runAll = (found: Database, statements: readonly string[]): Effect.Effect<void> =>
+  Effect.forEach(statements, (sql) => Effect.promise(() => found.prepare(sql).run()), {
+    concurrency: 1,
+    discard: true,
+  });
+
+/** @hime5 yohaku-sync.routes-test.miniflare */
+const miniflare = new Miniflare({
+  modules: true,
+  script: EMPTY_WORKER,
+  d1Databases: [BINDING],
+  unsafeRuntimeEnv: tailRuntimeEnv,
+});
+
+afterAll(() => miniflare.dispose());
+
+/** @hime5 yohaku-sync.routes-test.database */
+const database = Effect.cached(
+  Effect.promise(() => miniflare.getD1Database(BINDING)).pipe(
+    Effect.tap((found) =>
+      Effect.promise(() => services.runPromise(migrationStatements)).pipe(
+        Effect.flatMap((sql) => runAll(found, sql)),
+      ),
+    ),
+  ),
+).pipe(Effect.runSync);
+
+const resetDatabase: Effect.Effect<void> = database.pipe(
+  Effect.flatMap((found) => runAll(found, ["DELETE FROM documents"])),
+);
 
 /** @hime5 yohaku-sync.routes-test.ok */
 const OK = 200;

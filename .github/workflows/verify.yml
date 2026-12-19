@@ -28,27 +28,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+      - uses: masseater/ecosystems/.github/shared-actions/setup@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
         with:
           cache: "true"
-          save: "false"
-          session-path: "true"
-          native: "true"
-          tools: ""
-          rust-cache: "false"
-          sccache: "true"
-          telemetry: "true"
-      - uses: masseater/ecosystems/.github/shared-actions/verify@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+          toolchain: native
+      - uses: masseater/ecosystems/.github/shared-actions/verify@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
         timeout-minutes: 30
         with:
           full-history: "true"
           task: ci
           save-caches: "true"
-          share: "true"
           shard: "0"
           shards: "1"
       - if: always()
-        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
         with:
           suffix: ""
 
@@ -65,23 +58,17 @@ jobs:
       group: deploy
     steps:
       - id: head
-        uses: masseater/ecosystems/.github/shared-actions/latest-verified@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+        uses: masseater/ecosystems/.github/shared-actions/latest-verified@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
       - if: steps.head.outputs.latest == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+      - uses: masseater/ecosystems/.github/shared-actions/setup@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
         with:
           cache: "true"
-          save: "false"
-          session-path: "true"
-          native: "false"
-          tools: ""
-          rust-cache: "false"
-          sccache: "false"
-          telemetry: "false"
+          toolchain: none
       - if: steps.head.outputs.latest == 'true'
-        uses: masseater/ecosystems/.github/shared-actions/credentials@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+        uses: masseater/ecosystems/.github/shared-actions/credentials@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
         with:
           only: ""
       - if: steps.head.outputs.latest == 'true'
@@ -93,4 +80,4 @@ jobs:
     permissions:
       actions: read
       contents: read
-    uses: masseater/ecosystems/.github/workflows/finished.yml@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+    uses: masseater/ecosystems/.github/workflows/finished.yml@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
