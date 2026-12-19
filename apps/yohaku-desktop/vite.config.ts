@@ -27,6 +27,7 @@ export default defineConfig({
   },
   ...mergeConfig(app, {
     optimizeDeps: { include: ["effect/crypto"] },
+    test: { setupFiles: ["./src/vitest.setup.ts"] },
   }),
   run: {
     tasks: {

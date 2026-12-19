@@ -30,14 +30,13 @@ catalog:
   "@codemirror/state": 6.7.6
   "@codemirror/view": 6.44.2
   "@r_masseater/masseater-utils": 0.20.1
-  "@r_masseater/msch": 0.167.0
-  "@r_masseater/workers-otel": 0.8.0
+  "@r_masseater/msch": 0.185.0
+  "@r_masseater/workers-otel": 0.15.0
   "@cloudflare/workers-types": 5.20261201.1
   miniflare: 4.20260730.0
   "@effect/vitest": 4.2.0
   "@types/node": 26.6.11
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
-  "@tanstack/intent": 0.5.6
   "@fontsource-variable/noto-sans-jp": 5.3.1
   "@fontsource-variable/noto-serif-jp": 5.3.1
   driver.js: 1.14.0
@@ -149,7 +148,7 @@ audit:
   ignorePrune: true
 patchedDependencies:
   "alchemy@2.0.0-beta.88": patches/alchemy@2.0.0-beta.88.patch # exit: npm:alchemy@>2.0.0-beta.88
-  "@tanstack/intent@0.5.6": patches/@tanstack__intent@0.5.6.patch # exit: npm:@tanstack/intent@>0.5.6
+  "@tanstack/intent@0.5.7": patches/@tanstack__intent@0.5.7.patch # exit: npm:@tanstack/intent@>0.5.7
 minimumReleaseAgeExclude:
   - "@voidzero-dev/vite-plus-core@8.4.0"
   - "@voidzero-dev/vite-plus-darwin-arm64@1.9.0"
