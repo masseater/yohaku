@@ -1,4 +1,4 @@
-import { Button } from "@r_masseater/masseater-utils/ui/button";
+import { Button } from "@r_masseater/react-ui/button";
 import { Effect } from "effect";
 import { Copy } from "lucide-react";
 import { useCallback } from "react";

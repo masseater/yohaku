@@ -1,4 +1,4 @@
-import { Button } from "@r_masseater/masseater-utils/ui/button";
+import { Button } from "@r_masseater/react-ui/button";
 import type { ReactNode } from "react";
 
 import type { RemarkActions } from "#/respond-to-remark/remark-actions.ts";
